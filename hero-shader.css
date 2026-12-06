@@ -1,0 +1,51 @@
+.hero.hero--shader{
+  isolation:isolate;
+}
+
+.hero .hero-shader{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  z-index:0;
+  pointer-events:none;
+  opacity:.82;
+  filter:saturate(1.06) brightness(.98) contrast(1.18);
+  background:#0e0e14;
+}
+
+.hero.hero--shader::before{
+  z-index:1 !important;
+}
+
+.hero.hero--shader::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1 !important;
+  pointer-events:none;
+  background:
+    linear-gradient(90deg, rgba(14,14,20,.62) 0%, rgba(14,14,20,.22) 38%, rgba(14,14,20,0) 66%),
+    linear-gradient(180deg, rgba(14,14,20,.40) 0%, rgba(14,14,20,0) 20%, rgba(14,14,20,0) 72%, rgba(8,8,12,.76) 100%),
+    radial-gradient(ellipse 95% 82% at 50% 50%, transparent 38%, rgba(14,14,20,.42) 100%);
+}
+
+.hero.hero--shader > .container{
+  position:relative;
+  z-index:2;
+}
+
+@media (max-width:1024px){
+  .hero.hero--shader::after{
+    background:
+      linear-gradient(180deg, rgba(14,14,20,.58) 0%, rgba(14,14,20,.16) 38%, rgba(14,14,20,.06) 60%, rgba(8,8,12,.80) 100%),
+      radial-gradient(ellipse 100% 80% at 50% 45%, transparent 30%, rgba(14,14,20,.38) 100%);
+  }
+}
+
+@media (prefers-reduced-motion:reduce){
+  .hero .hero-shader{
+    transition:none;
+  }
+}
